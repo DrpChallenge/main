@@ -47,7 +47,7 @@ pip3 install -r ./main/requirements.txt
 
 Then it will show the following GUI if you run `policy_tester.py` (since the 4th edition the viewer shows the road network as city streets, each drone as a coloured quadcopter with its goal flag, and a side panel with per-drone status and step counts).
 
-<img src = assets\img\drpexample.png width="25%">
+<img src="assets/img/drpexample.png" width="70%">
 
 Success :tada::tada: Let's start to develop algorithms for DRP challenge!
 
