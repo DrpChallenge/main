@@ -3,7 +3,7 @@ from policy.policy import policy
 # from example.policy_prfl import policy
 
 def policy_evaluation(policy, drone_num, map_name, reward_list, start, goal, render):
-    if not start or goal:
+    if start or goal:
         assert drone_num == len(start) and drone_num == len(
             goal
         ), "The number of elements in start and goal list does not match with drone_num."
@@ -38,7 +38,7 @@ def policy_evaluation(policy, drone_num, map_name, reward_list, start, goal, ren
 
 if __name__ == "__main__":
     drone_num = 3  # the number of drones (min:2 max:30)
-    map_name = "map_aoba01"  # the map name (available maps: "map_3x3","map_aoba01","map_osaka" )
+    map_name = "map_aoba01"  # evaluation maps: "map_3x3", "map_aoba01", "map_shibuya" (others in drp_env/map can be used for training)
 
     # reward_list is individual reward function where
     # "goal: 100" means one drone will obtain 100 rewards once it reach its goal.
@@ -50,9 +50,11 @@ if __name__ == "__main__":
         "move": -1,
     }  # Developers can freely to alter the reward function (rewards are not used as evaluation index)
 
-    # If the start and goal are empty lists, they are randomly selected.
-    start = [0,2,4,]  # drone1's start: node 0;  drone2's start: node 2;  drone3's start: node 4;
-    goal = [3,6,1,]  # drone1's goal: node 3;  drone2's goal: node 6;  drone3's goal: node 1;
+    # Start and goal nodes. Empty lists mean they are randomly selected on every reset,
+    # which mirrors how your policy is evaluated: the official problems are not public,
+    # so make sure your policy works for arbitrary start/goal positions.
+    start = []  # e.g. [0, 2, 4]: drone1 starts at node 0, drone2 at node 2, drone3 at node 4
+    goal = []  # e.g. [3, 6, 1]: drone1's goal is node 3, drone2's node 6, drone3's node 1
     render = True  # Choose whether to visualize
 
     """

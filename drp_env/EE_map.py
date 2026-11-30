@@ -151,67 +151,15 @@ class MapMake():
 		nx.draw_networkx(self.G, with_labels = True,pos=self.pos,alpha=0.2, node_size=170, node_color='lightblue')
       
 
-	def plot_map_dynamic(self, delay ,obs_old, obs, goal_array, agent_num, joint_action_old, reach_account, step, episode):# a must be a angle !!!list!!!
+	def plot_map_dynamic(self, delay, obs_old, obs, goal_array, agent_num, joint_action_old, reach_account, step, episode,
+						 current_start=None, wait_count=None, terminated=None, time_limit=100):
+		"""Render one frame (see drp_env/visualizer.py). joint_action_old is the per-drone current target node."""
 		self.agent_num = agent_num
-		
-		#for i in range(self.goods):
-			#ax3.scatter(  self.pos[self.base_nodes[0]][0]-0.5, self.pos[self.base_nodes[0]][1]-i*1.3 , alpha=1, s=500, marker='*',c='grey')
-		for base_node in self.base_nodes:
-			self.ax3.scatter(self.pos[base_node][0], self.pos[base_node][1], alpha=1, s=1500, marker='1', c='steelblue')
-		
-		c = [(i+1)/self.agent_num  for i in range(self.agent_num)]
-		#print("c",c)
-
-		for i in range(self.agent_num):
-		
-			sc = self.ax3.scatter(obs[i][0], obs[i][1] ,alpha=1, s=600 ,c=c[i], cmap='rainbow', vmin=0, vmax=1)
-			self.ax3.annotate(str(joint_action_old[i]), (obs[i][0], obs[i][1] ), size = 12, color = "white")
-
-			if self.pos[goal_array[i]]!=7777:
-				self.ax3.scatter(self.pos[obs[i][3]][0], self.pos[obs[i][3]][1], alpha=1, s=700, c=c[i], cmap='rainbow', vmin=0, vmax=1)
-			
-			#if s[i][0] == self.pos[ s_old[i][2] ] and self.agent_carry_goods_array[i]==1:
-			
-			#ax3.scatter(  s[i][0][0], s[i][0][1] , alpha=1, s=500, marker='*',c='grey')
-			#self.agent_carry_goods_array[i]=0
-		
-			#print( s_old[i], s[i])
-			if [obs_old[i][0], obs_old[i][1]]==[ obs[i][0], obs[i][1]]: #dont change positions
-				if [obs[i][0], obs[i][1]]==self.pos[obs[i][3]] : #goal
-					self.ax3.annotate('reach1', (obs[i][0]-0.2, obs[i][1]+0.2))     
-				else:
-					self.ax3.annotate('wait1', (obs[i][0]-0.2, obs[i][1]+0.2))
-				
-				
-			# arrow
-			"""
-			if  [obs_old[i][0], obs_old[i][1]]!=self.pos[obs[i][3]]:
-
-			arrow_length=1
-			self.ax3.annotate('', xy=[obs_old[i][0]+arrow_length*np.cos(angle[i]/57 ),obs_old[i][1]+arrow_length*np.sin(angle[i]/57 )] , xytext=[obs_old[i][0], obs_old[i][1]],
-						arrowprops=dict(shrink=0, width=3, headwidth=8, 
-										headlength=10, connectionstyle='arc3',
-										facecolor='gray', edgecolor='gray')
-						)
-			
-			"""
-
-		#plt.xlim(-40,160) #x軸範囲指定
-		#plt.ylim(-10,185) #y軸範囲指定
-
-		#plt.gcf().text(0.02, 0.5, "reach_n:"+str(reach_account), fontsize=10)
-		self.ax3.text(-5, 0, "reach_n:"+str(reach_account), fontsize=10)
-		self.ax3.text(-5, 3, "step_n:"+str(step), fontsize=10)
-		self.ax3.text(-5, 6, "episode_n:"+str(episode), fontsize=10)
-
-		
-
-		self.draw_weighted_graph(self.G, self.pos)
-		plt.grid() #グリッド
-		#xtick=np.arange(-1,12, 1)
-		#plt.xticks(xtick)
-		plt.pause(delay)  #do not need 'plt.show()' to show
-		plt.cla() #clear axis not plt
+		if getattr(self, "viz", None) is None:
+			from visualizer import DrpVisualizer
+			self.viz = DrpVisualizer(self.fig1, self.G, self.pos, self.map_name, time_limit=time_limit)
+		self.viz.draw(obs, obs_old, goal_array, current_start, joint_action_old, wait_count,
+					  terminated, step, episode, delay)
 
 	def get_avail_action_fun(self, obs_i, current_start, current_goal, goal_i):
 		#if s==self.pos[goal_i] and goal_i==0:

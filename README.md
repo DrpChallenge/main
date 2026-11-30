@@ -6,6 +6,8 @@
 >
 > ### News
 >
+> 2026.12.xx (4th edition, AAMAS 2027) The official evaluation now uses a **hidden** problem set; the 30 problems in `problem/problems.py` are examples only. Use `calculate_cost.py --seed N` to test on random start/goal positions. See [Evaluation](#evaluation).
+>
 > 2024.05.09 DRP Challenge at AAMAS2024 was successfully held. Thank you to all participants!
 >
 > 2024.04.25 We extended the Submission Deadline to April 28th, 23:59 AoE. We are looking forward to your submission!!
@@ -43,9 +45,9 @@ pip3 install -e ./main
 pip3 install -r ./main/requirements.txt
 ```
 
-Then it will show the following GUI if you run `policy_tester.py`.
+Then it will show the following GUI if you run `policy_tester.py` (since the 4th edition the viewer shows the road network as city streets, each drone as a coloured quadcopter with its goal flag, and a side panel with per-drone status and step counts).
 
-<img src = assets\img\drpexample.png width="25%">
+<img src="assets/img/drpexample.png" width="70%">
 
 Success :tada::tada: Let's start to develop algorithms for DRP challenge!
 
@@ -101,8 +103,27 @@ We use three maps for evaluations: `map_3x3`, `map_aoba01`, `map_shibuya`.
   <img src="assets/img/map_shibuya.png" width="30%" >
 </p>
 
-Each map will be evaluated on various drone numbers and various start-goal pairs.
-We call one pattern (fixed map, number of drones, and start-goal pair) as a problem and there are a totally of 30 problems which are defined in `problem/problems.py`. (Participants are forbidden to alter this file.)
+Each map is evaluated with several numbers of drones and several start-goal pairs.
+We call one pattern (fixed map, number of drones, and start-goal pair) a *problem*. The official evaluation consists of 30 problems with the following structure:
+
+| map | number of drones | number of problems |
+|---|---|---|
+| `map_3x3` | 2 / 3 / 4 | 3 / 4 / 3 |
+| `map_aoba01` | 4 / 6 / 8 | 3 / 4 / 3 |
+| `map_shibuya` | 8 / 10 / 12 | 3 / 4 / 3 |
+
+> [!IMPORTANT]
+> **The start and goal nodes of the official 30 problems are not public.** They are fixed by the organizers, kept hidden during the competition, and released after the winners are announced so that the results can be reproduced. The 30 problems in `problem/problems.py` are *examples* with the same structure for local testing. Your policy therefore has to work for arbitrary start/goal positions on the three maps; hard-coding routes for the example problems will not help on the official evaluation.
+
+To test your policy on freshly generated problems (same maps and numbers of drones, random start/goal):
+
+```
+python calculate_cost.py --seed 123          # random problem set from seed 123 (any integer)
+python calculate_cost.py                     # a fresh random seed every run
+python calculate_cost.py --examples          # the public example set in problem/problems.py
+python -m problem.generator --seed 123 --out my_problems.json   # save a set, then
+python calculate_cost.py --problems my_problems.json
+```
 
 <a id="cost"></a>
 
@@ -140,9 +161,9 @@ $$
 where:
 $cost_p$ is the cost of the problem $p$.
 
-The final cost is the sum of the costs of the 30 problems ([more details](https://github.com/DrpChallenge/main/blob/main/problem/problems.py)). The objective is to **minimize** this final cost $Final~Cost$.
+The final cost is the sum of the costs of the 30 problems. The objective is to **minimize** this final cost $Final~Cost$. The organizers compute it on the hidden problem set with `calculate_cost.py --problems <hidden set>`; the structure of the set is identical to `problem/problems.py`.
 
-Once your (`policy/policy.py`) has been deployed, you can run `calculate_cost.py`, which will outputs a json file (`your_team_name.json`) including the cost (named `final cost`).
+Once your `policy/policy.py` has been developed, run `calculate_cost.py` (see above), which outputs a json file (`your_team_name.json`) including the cost (named `final cost`) and the problem source (seed or file) it was computed on.
 
 <a id ="appendix"></a>
 

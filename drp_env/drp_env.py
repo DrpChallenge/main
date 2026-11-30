@@ -317,8 +317,12 @@ class DrpEnv(gym.Env):
 			self.current_goal,
 			self.reach_account,
 			self.step_account,
-			self.episode_account
-		) # a must be a angle !!!list!!!
+			self.episode_account,
+			current_start=self.current_start,
+			wait_count=self.wait_count,
+			terminated=self.terminated,
+			time_limit=self.time_limit,
+		)
 
 	def close(self):
 		print('Environment CLOSE')
