@@ -1,3 +1,4 @@
+import argparse
 import gym
 import time
 import json
@@ -5,13 +6,14 @@ from datetime import datetime
 
 import policy.policy as submitted
 import problem.problems as problems
+from problem.generator import generate_problems, load_problems, validate_problems
 
 ### Parameters
 TEST_EPI_NUM = 10
 ###############
 
 
-def calculate_cost(instances, policy):
+def calculate_cost(instances, policy, source="unknown", test_epi_num=TEST_EPI_NUM):
     """
     Once your policy has been developed,
     you can run this file without any edition.
@@ -47,7 +49,7 @@ def calculate_cost(instances, policy):
         goal_rate_list = []
         subtotal_cost_same_environment = []
         # run environment with submitted policy
-        for epi in range(TEST_EPI_NUM):
+        for epi in range(test_epi_num):
             start_time = time.time()
             n_obs = env.reset()
             goal_checker = False
@@ -93,18 +95,18 @@ def calculate_cost(instances, policy):
         goalrate = 0.0
         # goalcount = 0
 
-        for epi in range(TEST_EPI_NUM):
+        for epi in range(test_epi_num):
             log = env.get_log(epi + 1)
             sum_runtime += time_record[epi]
             sum_distance += sum(log["distance_from_start"])
             sum_timestep += log["termination_time"]
             # if log["result"] == "goal": # if goal_count  + 1 if "all" drone goal
             #     goalcount += 1
-        mean_runtime = sum_runtime / TEST_EPI_NUM
-        mean_distance = sum_distance / TEST_EPI_NUM
-        mean_timestep = sum_timestep / TEST_EPI_NUM
-        goalrate = sum(goal_rate_list) / TEST_EPI_NUM
-        mean_goal_step = sum(subtotal_cost_same_environment) / TEST_EPI_NUM
+        mean_runtime = sum_runtime / test_epi_num
+        mean_distance = sum_distance / test_epi_num
+        mean_timestep = sum_timestep / test_epi_num
+        goalrate = sum(goal_rate_list) / test_epi_num
+        mean_goal_step = sum(subtotal_cost_same_environment) / test_epi_num
         score["runtime"] = mean_runtime
         score["distance"] = mean_distance
         score["time_step"] = mean_timestep
@@ -118,7 +120,9 @@ def calculate_cost(instances, policy):
     final_cost = sum(subtotal_costs)
     score_dict = {
         "Author": submitted.TEAM_NAME,
-        "Scored time": str(datetime.now().strftime("%Y-%m-%H-%M-%S")),
+        "Scored time": str(datetime.now().strftime("%Y-%m-%d-%H-%M-%S")),
+        "Problem source": source,
+        "Episodes per problem": test_epi_num,
         "Score": cost,
         "final cost": final_cost,
     }
@@ -129,5 +133,35 @@ def calculate_cost(instances, policy):
     return cost, final_cost
 
 
+def _parse_args():
+    ap = argparse.ArgumentParser(
+        description="Evaluate policy/policy.py on a set of 30 DRP problems and write <TEAM_NAME>.json."
+    )
+    src = ap.add_mutually_exclusive_group()
+    src.add_argument("--seed", type=int, default=None,
+                     help="generate a random problem set from this seed (default: a fresh random seed)")
+    src.add_argument("--problems", type=str, default=None,
+                     help="JSON problem set written by problem/generator.py (organizers: the hidden evaluation set)")
+    src.add_argument("--examples", action="store_true",
+                     help="use the public example set in problem/problems.py")
+    ap.add_argument("--episodes", type=int, default=TEST_EPI_NUM,
+                    help=f"episodes per problem (default {TEST_EPI_NUM}; the official evaluation uses {TEST_EPI_NUM})")
+    return ap.parse_args()
+
+
 if __name__ == "__main__":
-    cost, final_score = calculate_cost(problems.instances, submitted.policy)
+    args = _parse_args()
+    if args.problems:
+        instances = load_problems(args.problems)
+        source = f"file:{args.problems}"
+    elif args.examples:
+        instances = problems.instances
+        source = "examples:problem/problems.py"
+    else:
+        seed = args.seed if args.seed is not None else int(time.time()) % 1000000
+        instances = generate_problems(seed)
+        source = f"random:seed={seed}"
+    validate_problems(instances)
+    print(f"Evaluating {len(instances)} problems ({source}), {args.episodes} episodes each")
+    cost, final_score = calculate_cost(instances, submitted.policy, source=source, test_epi_num=args.episodes)
+    print(f"final cost: {final_score}")

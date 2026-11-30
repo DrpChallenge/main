@@ -1,4 +1,10 @@
-## Do not change!!!!!
+## Public EXAMPLE problem set (do not change).
+##
+## Since the 4th edition (AAMAS 2027) these 30 problems are examples for local
+## testing only.  The official evaluation uses a hidden, fixed set of 30 problems
+## with the same structure (same maps, same numbers of drones) that is released
+## after the competition.  Use problem/generator.py (or `calculate_cost.py --seed N`)
+## to test your policy on freshly generated start/goal positions.
 
 '''
 Problem information 

@@ -1,4 +1,5 @@
 .vscode
 __pycache__
-.json
-.pyc
+*.json
+*.pyc
+*.egg-info/
