@@ -1,0 +1,84 @@
+cff-version: 1.2.0
+message: >-
+  If you use the DRP Challenge environment in your research or in a
+  competition report, please cite the competition paper (preferred-citation) and the two
+  environment papers listed under references.
+title: "DRP Challenge: Drone Routing Problem environment and evaluation tools"
+type: software
+authors:
+  - family-names: Ding
+    given-names: Shiyao
+    affiliation: Kyoto University
+  - family-names: Uwano
+    given-names: Fumito
+    affiliation: Tokyo University of Agriculture and Technology
+  - family-names: Aoyama
+    given-names: Hideki
+  - family-names: Lin
+    given-names: Donghui
+    affiliation: Okayama University
+repository-code: "https://github.com/DrpChallenge/main"
+url: "https://drp-challenge.com"
+license: MIT
+keywords:
+  - multiagent path finding
+  - drone routing
+  - multiagent reinforcement learning
+  - competition
+preferred-citation:
+  type: conference-paper
+  title: "Drone Routing Problems Challenge"
+  authors:
+    - family-names: Ding
+      given-names: Shiyao
+    - family-names: Uwano
+      given-names: Fumito
+    - family-names: Aoyama
+      given-names: Hideki
+    - family-names: Lin
+      given-names: Donghui
+  collection-title: "Proceedings of the 25th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2026), Demonstration Track"
+  publisher:
+    name: IFAAMAS
+  conference:
+    name: "AAMAS 2026"
+    city: Paphos
+    country: CY
+  year: 2026
+  start: 4080
+  end: 4082
+  doi: 10.65109/HXAJ9978
+references:
+  - type: conference-paper
+    title: "Combining Multiagent Reinforcement Learning and Search Method for Drone Delivery on a Non-grid Graph"
+    authors:
+      - family-names: Ding
+        given-names: Shiyao
+      - family-names: Aoyama
+        given-names: Hideki
+      - family-names: Lin
+        given-names: Donghui
+    collection-title: "Advances in Practical Applications of Agents, Multi-Agent Systems, and Complex Systems Simulation. The PAAMS Collection (Lecture Notes in Computer Science, vol. 13616)"
+    publisher:
+      name: Springer
+    year: 2022
+    start: 112
+    end: 126
+    doi: 10.1007/978-3-031-18192-4_10
+
+  - type: conference-paper
+    title: "MARL4DRP: Benchmarking Cooperative Multi-agent Reinforcement Learning Algorithms for Drone Routing Problems"
+    authors:
+      - family-names: Ding
+        given-names: Shiyao
+      - family-names: Aoyama
+        given-names: Hideki
+      - family-names: Lin
+        given-names: Donghui
+    collection-title: "PRICAI 2023: Trends in Artificial Intelligence (Lecture Notes in Computer Science, vol. 14327)"
+    publisher:
+      name: Springer
+    year: 2023
+    start: 459
+    end: 465
+    doi: 10.1007/978-981-99-7025-4_40

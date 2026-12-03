@@ -23,6 +23,8 @@
 - [Installation](#installation)
 - [Development](#development)
 - [Evaluation](#evaluation)
+- [Technical report](#technical-report)
+- [How to cite](#how-to-cite)
 - [Appendix](#appendix)
 
 ## Click [here!](https://youtu.be/GvozDxtEDTs) for introduction video.
@@ -166,6 +168,51 @@ The final cost is the sum of the costs of the 30 problems. The objective is to *
 Once your `policy/policy.py` has been developed, run `calculate_cost.py` (see above), which outputs a json file (`your_team_name.json`) including the cost (named `final cost`) and the problem source (seed or file) it was computed on.
 
 <a id ="appendix"></a>
+
+## Technical report
+
+Finalists submit a 2–4 page technical report describing their approach, written with the LaTeX template in [`report_template/`](report_template/). All participants are encouraged to write one: the reports are collected in a compiled competition report posted on arXiv, with every contributing author listed as a co-author. See [report_template/README.md](report_template/README.md) for the requirements.
+
+## How to cite
+
+If you use this environment in a paper, thesis or competition report, please cite the competition paper and the two papers that describe the environment (GitHub's **Cite this repository** button gives the same entries, from [`CITATION.cff`](CITATION.cff)):
+
+```bibtex
+@inproceedings{ding2026drpchallenge,
+  author    = {Ding, Shiyao and Uwano, Fumito and Aoyama, Hideki and Lin, Donghui},
+  title     = {Drone Routing Problems Challenge},
+  booktitle = {Proceedings of the 25th International Conference on Autonomous Agents and Multiagent Systems ({AAMAS} 2026), Demonstration Track},
+  address   = {Paphos, Cyprus},
+  publisher = {IFAAMAS},
+  pages     = {4080--4082},
+  year      = {2026},
+  doi       = {10.65109/HXAJ9978}
+}
+
+@inproceedings{ding2022combining,
+  author    = {Ding, Shiyao and Aoyama, Hideki and Lin, Donghui},
+  title     = {Combining Multiagent Reinforcement Learning and Search Method for Drone Delivery on a Non-grid Graph},
+  booktitle = {Advances in Practical Applications of Agents, Multi-Agent Systems, and Complex Systems Simulation. The {PAAMS} Collection},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {13616},
+  pages     = {112--126},
+  publisher = {Springer},
+  year      = {2022},
+  doi       = {10.1007/978-3-031-18192-4_10}
+}
+
+@inproceedings{ding2023marl4drp,
+  author    = {Ding, Shiyao and Aoyama, Hideki and Lin, Donghui},
+  title     = {{MARL4DRP}: Benchmarking Cooperative Multi-agent Reinforcement Learning Algorithms for Drone Routing Problems},
+  booktitle = {{PRICAI} 2023: Trends in Artificial Intelligence},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {14327},
+  pages     = {459--465},
+  publisher = {Springer},
+  year      = {2023},
+  doi       = {10.1007/978-981-99-7025-4_40}
+}
+```
 
 ## Appendix
 

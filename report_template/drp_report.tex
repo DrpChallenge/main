@@ -1,0 +1,171 @@
+% =====================================================================
+%  DRP Challenge 2027 -- Technical Report Template
+%
+%  * 2 to 4 pages, two-column, US letter.  Compiles with pdfLaTeX on
+%    Overleaf or any TeX Live installation (no special class needed).
+%  * Keep the citations to the environment and competition papers in the first sentence
+%    of the Introduction: it is how the organisers track the use of the
+%    environment, and it is a condition for inclusion in the compiled
+%    competition report.
+%  * Replace every <...> placeholder.  Delete the instruction comments
+%    before submitting.
+%  * Submit the PDF together with your final policy.py.
+% =====================================================================
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[margin=0.75in,top=0.9in,bottom=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\columnsep}{0.25in}
+\setlength{\parskip}{0pt}
+
+% ---------------------------------------------------------------------
+\title{\LARGE\bfseries <Title of Your Approach>\\[4pt]
+       \large Technical Report for the 4th DRP Challenge at AAMAS 2027}
+
+\author{%
+  <First Author>$^{1}$ \quad <Second Author>$^{1,2}$ \quad <Third Author>$^{2}$\\[3pt]
+  $^{1}$<Affiliation 1> \quad $^{2}$<Affiliation 2>\\[3pt]
+  \texttt{<contact e-mail>} \qquad Team name on the leaderboard: \texttt{<TEAM\_NAME>}
+}
+\date{}
+
+% ---------------------------------------------------------------------
+\begin{document}
+\maketitle
+
+\begin{abstract}
+<150--200 words. State the core idea of your routing policy, the main
+design choices, and your final cost on the public example set and/or on
+random instances generated with \texttt{calculate\_cost.py --seed}.>
+\end{abstract}
+
+% ---------------------------------------------------------------------
+\section{Introduction}
+% Keep this first sentence (you may rephrase it, but keep all three citations).
+This report describes our entry to the 4th DRP Challenge at AAMAS 2027,
+a competition series on multiagent path finding for drone delivery
+\cite{ding2026drpchallenge}, built on the Drone Routing Problem (DRP)
+environment \cite{ding2022combining,ding2023marl4drp} and its public
+tools~\cite{drpchallenge2027}.
+In the DRP environment, a team of delivery robots must travel from
+individual start nodes to individual goal nodes on a non-grid road
+network extracted from real maps, without collisions, while minimising
+the total number of steps.
+
+<One paragraph: what makes the task hard from your point of view
+(partial observability, real-valued edge lengths, robots located on
+edges, the hidden evaluation set, \ldots) and the main idea of your
+approach in two or three sentences.>
+
+<Optional: a short list of contributions.>
+
+% ---------------------------------------------------------------------
+\section{Related Work}
+<Optional, 1--2 paragraphs. Position your method with respect to
+multiagent path finding, multiagent reinforcement learning, or heuristic
+search. Delete this section if you need the space.>
+
+% ---------------------------------------------------------------------
+\section{Method}
+\label{sec:method}
+
+\subsection{Overview}
+<Describe the pipeline of \texttt{policy.py}: what information you read
+from the observation and from the environment object, what you compute
+once per episode, and what you compute at every step.>
+
+\subsection{<Component 1, e.g.\ path planning>}
+<Details. Equations and pseudo-code are welcome; an example is below.>
+
+\begin{algorithm}[t]
+\caption{<Name of your decision rule>}
+\label{alg:main}
+\begin{algorithmic}[1]
+\Require current positions $p_1,\dots,p_n$, goals $g_1,\dots,g_n$
+\Ensure next node $a_i$ for every robot $i$
+\For{each robot $i$ in priority order}
+  \State $\pi_i \gets$ <shortest path from $p_i$ to $g_i$ avoiding reserved nodes>
+  \State $a_i \gets$ first node of $\pi_i$ (or $p_i$ to wait)
+  \State reserve $a_i$ for this step
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{<Component 2, e.g.\ collision avoidance / learning>}
+<Details. If you trained a model, state the algorithm, network size,
+training maps and robot counts, number of training episodes, and the
+hardware and wall-clock time used.>
+
+\subsection{Handling unseen start/goal configurations}
+<Since the 2027 evaluation uses a hidden problem set, explain how you
+made sure your method generalises: random seeds used for development,
+hold-out sets, robustness checks, etc.>
+
+% ---------------------------------------------------------------------
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Setup}
+<Maps and robot counts used, number of episodes, seeds, and the exact
+command line, e.g.\
+\texttt{python calculate\_cost.py --seed 7 --episodes 10}.>
+
+\subsection{Results}
+<Report the cost per map and tier as in Table~\ref{tab:results}. Report
+the cost of the provided random baseline and, if available, of the
+organisers' AI-generated baseline agent on the same instances.>
+
+\begin{table}[t]
+\centering
+\caption{Cost on random instances (seed <N>, 10 episodes per problem;
+lower is better). Collisions in parentheses.}
+\label{tab:results}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Map & Tier 1 & Tier 2 & Tier 3 & Total \\
+\midrule
+map\_3x3     & <--> & <--> & <--> & <--> \\
+map\_aoba01  & <--> & <--> & <--> & <--> \\
+map\_shibuya & <--> & <--> & <--> & <--> \\
+\midrule
+\textbf{Final cost} & & & & \textbf{<-->} \\
+Random baseline     & & & & <--> \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablations and failure cases}
+<Which components matter most? Where does the method still collide or
+time out? One figure of a typical failure case is often more useful than
+a paragraph.>
+
+% ---------------------------------------------------------------------
+\section{Conclusion}
+<Two or three sentences: what worked, what you would try next.>
+
+% ---------------------------------------------------------------------
+\section*{Acknowledgements}
+<Optional: funding, compute, advisors.>
+
+\section*{Code Availability}
+<Link to your repository, or state that the code is the policy
+submitted to the competition.>
+
+% ---------------------------------------------------------------------
+\bibliographystyle{plainnat}
+\bibliography{drp_refs}
+
+\end{document}
