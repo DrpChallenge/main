@@ -175,7 +175,7 @@ Finalists submit a 2–4 page technical report describing their approach, writte
 
 ## How to cite
 
-If you use this environment in a paper, thesis or competition report, please cite the competition paper and the two papers that describe the environment (GitHub's **Cite this repository** button gives the same entries, from [`CITATION.cff`](CITATION.cff)):
+If you use this environment in a paper, thesis or competition report, please cite the competition paper and the environment paper (GitHub's **Cite this repository** button gives the same entries, from [`CITATION.cff`](CITATION.cff)):
 
 ```bibtex
 @inproceedings{ding2026drpchallenge,
@@ -187,18 +187,6 @@ If you use this environment in a paper, thesis or competition report, please cit
   pages     = {4080--4082},
   year      = {2026},
   doi       = {10.65109/HXAJ9978}
-}
-
-@inproceedings{ding2022combining,
-  author    = {Ding, Shiyao and Aoyama, Hideki and Lin, Donghui},
-  title     = {Combining Multiagent Reinforcement Learning and Search Method for Drone Delivery on a Non-grid Graph},
-  booktitle = {Advances in Practical Applications of Agents, Multi-Agent Systems, and Complex Systems Simulation. The {PAAMS} Collection},
-  series    = {Lecture Notes in Computer Science},
-  volume    = {13616},
-  pages     = {112--126},
-  publisher = {Springer},
-  year      = {2022},
-  doi       = {10.1007/978-3-031-18192-4_10}
 }
 
 @inproceedings{ding2023marl4drp,

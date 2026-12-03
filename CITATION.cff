@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: >-
   If you use the DRP Challenge environment in your research or in a
-  competition report, please cite the competition paper (preferred-citation) and the two
-  environment papers listed under references.
+  competition report, please cite the competition paper (preferred-citation) and the
+  environment paper listed under references.
 title: "DRP Challenge: Drone Routing Problem environment and evaluation tools"
 type: software
 authors:
@@ -49,23 +49,6 @@ preferred-citation:
   end: 4082
   doi: 10.65109/HXAJ9978
 references:
-  - type: conference-paper
-    title: "Combining Multiagent Reinforcement Learning and Search Method for Drone Delivery on a Non-grid Graph"
-    authors:
-      - family-names: Ding
-        given-names: Shiyao
-      - family-names: Aoyama
-        given-names: Hideki
-      - family-names: Lin
-        given-names: Donghui
-    collection-title: "Advances in Practical Applications of Agents, Multi-Agent Systems, and Complex Systems Simulation. The PAAMS Collection (Lecture Notes in Computer Science, vol. 13616)"
-    publisher:
-      name: Springer
-    year: 2022
-    start: 112
-    end: 126
-    doi: 10.1007/978-3-031-18192-4_10
-
   - type: conference-paper
     title: "MARL4DRP: Benchmarking Cooperative Multi-agent Reinforcement Learning Algorithms for Drone Routing Problems"
     authors:
