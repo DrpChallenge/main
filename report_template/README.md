@@ -24,6 +24,6 @@ pdflatex drp_report && bibtex drp_report && pdflatex drp_report && pdflatex drp_
 ## What happens to the reports
 
 - Each report is a separate paper. Its authors are the participant alone or, for a team, all team members. The organisers are not listed as authors.
-- You keep the right to publish your report yourself (arXiv, Zenodo, a workshop, your institutional repository). The organisers will endorse first-time arXiv submitters in `cs.MA` on request.
+- After the competition, we recommend posting your report on [arXiv](https://arxiv.org) or [Zenodo](https://zenodo.org). You keep the right to publish it elsewhere, for example at a workshop or in your institutional repository. The organisers will endorse first-time arXiv submitters in `cs.MA` on request.
 
 See also [How to cite](../README.md#how-to-cite) in the main README.
