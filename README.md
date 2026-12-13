@@ -173,7 +173,7 @@ Once your `policy/policy.py` has been developed, run `calculate_cost.py` (see ab
 
 All participants submit a 2–4 page technical report (PDF) describing their approach, written with the LaTeX template in [`report_template/`](report_template/). **The report is required to receive a certificate:** certificates are awarded to every participant whose program runs successfully and who has submitted a report. Upload the PDF on the [Participate & Leaderboard](https://www.drp-challenge.com/participate) page, separately from your code (ZIP).
 
-The reports are collected in a compiled competition report posted on arXiv, with every contributing author listed as a co-author. See [report_template/README.md](report_template/README.md) for the requirements.
+Each report is a separate paper with its own authors: the participant alone or, for a team, all team members. See [report_template/README.md](report_template/README.md) for the requirements.
 
 ## How to cite
 
