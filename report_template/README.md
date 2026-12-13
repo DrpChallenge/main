@@ -1,7 +1,7 @@
 # Technical report template (4th DRP Challenge, AAMAS 2027)
 
-Finalists submit a short technical report (2–4 pages) describing their approach, using this template.
-All other participants are warmly encouraged to do the same.
+All participants submit a short technical report (PDF, 2–4 pages) describing their approach, using this template.
+**The report is required to receive a certificate:** certificates are awarded to every participant whose program runs successfully and who has submitted a report.
 
 | File | Purpose |
 |---|---|
@@ -19,7 +19,7 @@ pdflatex drp_report && bibtex drp_report && pdflatex drp_report && pdflatex drp_
 - 2 to 4 pages including references, two-column, US letter (the template already does this).
 - Keep the two citations in the first sentence of the Introduction (`\cite{ding2026drpchallenge}` and `\cite{ding2023marl4drp}`). Reports that remove it cannot be included in the compiled competition report.
 - Report your cost on random instances (`calculate_cost.py --seed N`) and state the seed, so results are reproducible.
-- Submit the PDF together with your final `policy.py` through the submission site.
+- Upload the PDF on the [Participate & Leaderboard](https://www.drp-challenge.com/participate) page, separately from your code (ZIP).
 
 ## What happens to the reports
 
