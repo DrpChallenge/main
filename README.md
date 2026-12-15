@@ -8,6 +8,8 @@
 >
 > 2026.12.xx (4th edition, AAMAS 2027) The official evaluation now uses a **hidden** problem set; the 30 problems in `problem/problems.py` are examples only. Use `calculate_cost.py --seed N` to test on random start/goal positions. See [Evaluation](#evaluation).
 >
+> 2026.12.15 An [AI baseline](example/ai_baseline_policy.py) has been provided. It is on the leaderboard as AI_Baseline; a random policy is shown as Random_Baseline.
+>
 > 2024.05.09 DRP Challenge at AAMAS2024 was successfully held. Thank you to all participants!
 >
 > 2024.04.25 We extended the Submission Deadline to April 28th, 23:59 AoE. We are looking forward to your submission!!

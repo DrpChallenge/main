@@ -1,3 +1,16 @@
+# AI Baseline
+
+`ai_baseline_policy.py` is a rule-based baseline that the organizers made with an AI coding assistant. It appears on the leaderboard as **AI_Baseline**; try to beat it. A random policy (the default `policy/policy.py`) appears as **Random_Baseline**.
+
+How it works: every drone follows a shortest path to its goal, reserves the next node before moving, waits when that node or edge is taken, and sidesteps after waiting 3 steps in a row to break head-on standoffs. The comments in the file explain each step.
+
+To try it, copy it over the default policy and set your own `TEAM_NAME`:
+```
+cp example/ai_baseline_policy.py policy/policy.py
+python calculate_cost.py --examples
+```
+It needs only `networkx`, which is already in `requirements.txt`.
+
 # Reinforcement Learning Implementation Example using PFRL Library
 
 ## Introduction
